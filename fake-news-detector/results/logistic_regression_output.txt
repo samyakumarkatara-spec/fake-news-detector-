@@ -1,0 +1,28 @@
+$ python3 fake_news_detector.py train --fake Fake/Fake.csv --true True/True.csv
+
+39092 articles
+label
+real    21192
+fake    17900
+
+5-fold CV macro-F1 on training split: 0.988 +/- 0.001
+
+Held-out test set:
+              precision    recall  f1-score   support
+
+        fake      0.992     0.984     0.988      3580
+        real      0.987     0.993     0.990      4239
+
+    accuracy                          0.989      7819
+   macro avg      0.989     0.989     0.989      7819
+weighted avg      0.989     0.989     0.989      7819
+
+Confusion matrix (rows = actual, columns = predicted):
+      fake  real
+fake  3524    56
+real    30  4209
+
+Strongest 'fake' signals: video, read, image, featured image, just, featured, gop, obama, president trump, watch, getty, breaking, america, hillary, getty images, mr, com, president obama, sen, images
+Strongest 'real' signals: said, reuters, president donald, wednesday, tuesday, thursday, friday, washington reuters, republican, monday, nov, said statement, president barack, told reuters, minister, spokesman, democratic, reporters, house representatives, presidential
+
+Saved model to fake_news_model.joblib
